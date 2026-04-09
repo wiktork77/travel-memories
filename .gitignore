@@ -43,7 +43,6 @@ webapp/.angular/
 
 # Node modules and dependency files
 webapp/node_modules/
-webapp/package-lock.json
 webapp/yarn.lock
 
 # Environment files
