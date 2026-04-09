@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
 
 @Component({
   selector: 'app-post-item',
@@ -7,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './post-item.scss',
   standalone: true
 })
-export class PostItem {}
+export class PostItem {
+  @Input() content: string = '';
+  @Input() imageUrl: string = '';
+}
