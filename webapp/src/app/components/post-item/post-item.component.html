@@ -1,0 +1,30 @@
+<div class="card h-100 shadow-sm border-0 mb-4">
+  <div class="card-header bg-white border-0 d-flex align-items-center pt-3">
+    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-2"
+         style="width: 35px; height: 35px; font-size: 0.8rem;">
+      {{ post.username.substring(0,2) | uppercase }}
+    </div>
+    <div>
+      <h6 class="mb-0 fw-bold">{{ post.username }}</h6>
+      <small class="text-muted">{{ formattedDate }}</small>
+    </div>
+  </div>
+
+  <img [src]="transformImageUrl(post.imageUrl)" class="card-img-top mt-2" [alt]="post.content"
+       style="max-height: 400px; object-fit: cover;">
+
+  <div class="card-body">
+    <p class="card-text">{{ post.content }}</p>
+  </div>
+
+  <div class="card-footer bg-white border-0 pb-3">
+    <hr class="text-muted opacity-25">
+    <div class="d-flex justify-content-between align-items-center">
+      <button class="btn btn-link text-decoration-none p-0 text-dark fw-bold"
+              (click)="openCommentModal(post.id!)">
+        <i class="bi bi-chat me-1"></i> Comments
+      </button>
+      <small class="text-muted">ID: #{{ post.id }}</small>
+    </div>
+  </div>
+</div>

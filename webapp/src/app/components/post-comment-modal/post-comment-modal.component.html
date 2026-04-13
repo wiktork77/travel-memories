@@ -1,0 +1,56 @@
+<div class="modal-header border-0 pb-0">
+  <h5 class="modal-title fw-bold">Comments</h5>
+  <button type="button" class="btn-close" (click)="activeModal.dismiss()"></button>
+</div>
+
+<div class="modal-body py-3">
+  <div *ngIf="isLoading" class="text-center my-3">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div class="comments-list mb-4" *ngIf="!isLoading">
+    <div *ngIf="comments.length === 0" class="text-center text-muted my-4">
+      No comments yet. Be the first to share your thoughts!
+    </div>
+
+    <div *ngFor="let comment of comments" class="d-flex mb-3">
+      <div class="avatar-xs bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-2 flex-shrink-0"
+           style="width: 28px; height: 28px; font-size: 0.7rem;">
+        {{ comment.username.substring(0,1).toUpperCase() }}
+      </div>
+      <div class="bg-light p-2 rounded-3 w-100">
+        <div class="d-flex justify-content-between">
+          <span class="fw-bold small">{{ comment.username }}</span>
+          <span class="text-muted" style="font-size: 0.7rem;">{{ comment.date | date:'short' }}</span>
+        </div>
+        <p class="mb-0 small">{{ comment.text }}</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="text-muted opacity-25">
+
+  <div class="d-flex align-items-start mt-3">
+    <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2 flex-shrink-0"
+         style="width: 32px; height: 32px; font-size: 0.8rem;">
+      {{ username.substring(0,1).toUpperCase() }}
+    </div>
+    <div class="flex-grow-1">
+      <textarea
+        class="form-control border-0 bg-light shadow-none"
+        [(ngModel)]="content"
+        rows="2"
+        placeholder="Write a comment..."
+        style="resize: none; border-radius: 12px;">
+      </textarea>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer border-0 pt-0">
+  <button type="button" class="btn btn-primary rounded-pill px-4"
+          [disabled]="!content.trim()"
+          (click)="submit()">
+    Post
+  </button>
+</div>

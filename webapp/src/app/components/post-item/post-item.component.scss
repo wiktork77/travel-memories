@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.card {
+  transition: transform 0.2s ease-in-out;
+  border-radius: 15px;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.card-img-top {
+  border-radius: 0;
+}

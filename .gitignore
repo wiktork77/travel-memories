@@ -59,3 +59,9 @@ webapp/*.tsbuildinfo
 webapp/npm-debug.log*
 webapp/yarn-debug.log*
 webapp/yarn-error.log*
+
+
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/.terraform.lock.hcl

@@ -1,0 +1,21 @@
+:host {
+  .modal-body {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  textarea {
+    min-height: 200px;
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+  }
+
+  .image-container {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}
